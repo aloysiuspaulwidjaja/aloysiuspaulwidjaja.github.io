@@ -10,9 +10,9 @@ export interface HeroStageItem {
 export const HERO_STAGE_ITEMS: HeroStageItem[] = [
   {
     id: 'hem',
-    tabLabel: 'Automated Hot Embossing',
+    tabLabel: 'Automated Hot Embossing Machine',
     caption:
-      'Automated desktop press for polymer microfluidic fabrication with live force and temperature feedback.',
+      'Desktop microfluidic press using real-time viscoelastic feedback to adapt to polymer softening—replacing fixed manual timers.',
     videoSrc: '/hot-embossing/hem-cycling-loop.mp4',
     route: '/hot-embossing',
     videoFit: 'cover',
@@ -21,7 +21,7 @@ export const HERO_STAGE_ITEMS: HeroStageItem[] = [
     id: 'creep',
     tabLabel: 'IIoT True-Stress Creep Tester',
     caption:
-      'Sub-$300 optical strain tracking and closed-loop force control to hold constant true stress.',
+      'Sub-$300 polymer creep tester pairing non-contact optical strain tracking (ASTM E83) with closed-loop force control to hold constant true stress.',
     videoSrc: '/creep-tester/creep-dic-telemetry-demo.mp4',
     route: '/creep-tester',
     videoFit: 'cover',

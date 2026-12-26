@@ -156,8 +156,8 @@ export function ImecheHowPage() {
           </div>
 
           <figcaption className="border-t border-[#E5E7EB] px-4 py-3 text-xs leading-relaxed text-[#4B5563]">
-            Audio Demo — Click to Play: 11.8 s pitch-sweep demonstration of the completed thermistor
-            audio synthesizer responding to temperature variation.
+            11.8 s pitch-sweep demonstration of the completed thermistor audio synthesizer
+            responding to temperature variation.
           </figcaption>
         </figure>
       </section>

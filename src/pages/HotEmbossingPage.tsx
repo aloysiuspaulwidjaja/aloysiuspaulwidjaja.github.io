@@ -45,23 +45,26 @@ const ARCHITECTURE_SPECS = [
   {
     subsystem: 'Power Supply',
     hardware: 'Single 24V industrial DC power rail',
-    details: 'Zero external air compressor, water chiller, or vacuum pump required.',
+    details:
+      'Self-contained single-rail architecture—eliminates external pneumatic, chiller, and vacuum utilities for benchtop portability.',
   },
   {
     subsystem: 'Controller & Firmware',
     hardware: 'Custom 2-layer HEM carrier PCB + ESP32 (FreeRTOS)',
     details:
-      'Core 1 runs deterministic PID heating, force/actuator loops, and FSM sequencing ([A]–[G]); Core 0 serves live web HMI telemetry.',
+      'Core 1 isolates deterministic PID heating, force/actuator loops, and FSM sequencing across states [A]–[G]; Core 0 serves live web HMI telemetry.',
   },
   {
     subsystem: 'Z-Axis Actuation',
     hardware: 'DM542 driver + NEMA 17 (5.18:1 planetary) + 12 mm ballscrew',
-    details: '4 mm ballscrew pitch with linear guide rails yields 3.86 µm theoretical step resolution.',
+    details:
+      'Planetary reduction + 12 mm diameter, 4 mm lead ballscrew trades speed for high axial force (3 kN) and low backlash at 3.86 µm theoretical step resolution.',
   },
   {
     subsystem: 'Force Feedback',
     hardware: 'Zemic 300 kg S-type load cell + Faraday-shielded HX711',
-    details: '~1–2 g resolution detects polymer softening and stress relaxation automatically.',
+    details:
+      'Faraday-shielded 24-bit load sensing tracks real-time platen force to detect polymer softening and stress relaxation automatically.',
   },
   {
     subsystem: 'Thermal Stage',
@@ -102,15 +105,15 @@ export function HotEmbossingPage() {
 
         <div className="rounded-lg border border-[#E5E7EB] bg-[#F3F4F6]/60 px-4 py-3 text-xs leading-relaxed text-[#4B5563]">
           <span className="font-semibold text-[#111827]">Active Research &amp; IP Note: </span>
-          Mechanical design, 3D CAD, structural FEA, and live benchtop actuation are shown below.
-          Firmware source code, viscoelastic switching thresholds, and quantitative PMMA metrology
-          are withheld pending manuscript submission and potential IP filing.
+          Mechanical design, 3D CAD, structural FEA, control architecture, and live benchtop
+          actuation are shown below. Quantitative PMMA embossing results and select experimental
+          details are intentionally withheld pending manuscript submission and potential IP filing.
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#E5E7EB] py-5 sm:grid-cols-4">
           {[
             { label: 'Step Resolution', value: '3.86 µm' },
-            { label: 'Force Resolution', value: '~1–2 g (300 kg)' },
+            { label: 'Load Sensing', value: '300 kg (24-Bit ADC)' },
             { label: 'Max Disp. @ 3 kN', value: '0.0875 mm' },
             { label: 'Safety Factor', value: 'FoS = 1.83' },
           ].map((stat) => (

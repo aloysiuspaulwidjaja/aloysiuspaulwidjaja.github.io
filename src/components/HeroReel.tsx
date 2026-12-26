@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Copy, Download } from 'lucide-react'
 import { PROFILE } from '../data/profile'
@@ -7,6 +7,23 @@ import { HERO_STAGE_ITEMS } from '../data/projects'
 export function HeroReel() {
   const [activeId, setActiveId] = useState<'hem' | 'creep' | 'levity'>('hem')
   const [copied, setCopied] = useState(false)
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({})
+
+  useEffect(() => {
+    HERO_STAGE_ITEMS.forEach((item) => {
+      const video = videoRefs.current[item.id]
+      if (!video) return
+      if (item.id === activeId) {
+        video.currentTime = 0
+        const playPromise = video.play()
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {})
+        }
+      } else {
+        video.pause()
+      }
+    })
+  }, [activeId])
 
   const activeItem =
     HERO_STAGE_ITEMS.find((item) => item.id === activeId) ?? HERO_STAGE_ITEMS[0]
@@ -142,7 +159,7 @@ export function HeroReel() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveId(item.id)}
-                    className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors duration-150 sm:text-xs ${
+                    className={`whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition-colors duration-150 xl:px-2.5 xl:text-xs ${
                       isActive
                         ? 'bg-[#111827] text-white'
                         : 'text-[#4B5563] hover:bg-[#E5E7EB]/60 hover:text-[#111827]'
@@ -161,8 +178,11 @@ export function HeroReel() {
                 return (
                   <video
                     key={item.id}
+                    ref={(el) => {
+                      videoRefs.current[item.id] = el
+                    }}
                     src={item.videoSrc}
-                    autoPlay
+                    autoPlay={isActive}
                     loop
                     muted
                     playsInline

@@ -133,29 +133,39 @@ export function LevityPage() {
           Gravity Balance &amp; Motion
         </h2>
 
-        <div className="flex flex-col justify-between gap-4 border-y border-[#E5E7EB] py-5 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-[11px] font-medium text-[#6B7280]">
-              Zero-Free-Length Spring Equilibrium
-            </p>
-            <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
-              a · b = (m · g · L) / k
-            </p>
+        <div className="border-y border-[#E5E7EB] py-5">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-[11px] font-medium text-[#6B7280]">
+                Zero-Free-Length Spring Equilibrium
+              </p>
+              <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-[#111827] sm:text-3xl">
+                a · b = (m · g · L) / k
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-6 font-mono text-xs tabular-nums">
+              <div>
+                <span className="block text-[10px] text-[#6B7280]">k</span>
+                <span className="font-semibold text-[#111827]">2.51 N/mm</span>
+              </div>
+              <div>
+                <span className="block text-[10px] text-[#6B7280]">b / L</span>
+                <span className="font-semibold text-[#111827]">55 / 200 mm</span>
+              </div>
+              <div>
+                <span className="block text-[10px] text-[#6B7280]">a (range)</span>
+                <span className="font-semibold text-[#111827]">40–75 mm</span>
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-6 font-mono text-xs tabular-nums">
-            <div>
-              <span className="block text-[10px] text-[#6B7280]">k</span>
-              <span className="font-semibold text-[#111827]">2.51 N/mm</span>
-            </div>
-            <div>
-              <span className="block text-[10px] text-[#6B7280]">b / L</span>
-              <span className="font-semibold text-[#111827]">55 / 200 mm</span>
-            </div>
-            <div>
-              <span className="block text-[10px] text-[#6B7280]">a (range)</span>
-              <span className="font-semibold text-[#111827]">40–75 mm</span>
-            </div>
-          </div>
+          <p className="mt-3 text-xs leading-relaxed text-[#4B5563]">
+            Here <span className="font-mono text-[#111827]">m</span> represents total balanced mass
+            (<span className="font-mono text-[#111827]">1.6–4.1 kg</span> user payload plus{' '}
+            <span className="font-mono text-[#111827]">~1.2 kg</span> linkage and cradle tare mass,{' '}
+            <span className="font-mono text-[#111827]">2.81–5.28 kg</span> total); the internal
+            compression die spring is routed via cable/pulley geometry to emulate zero-free-length
+            behavior.
+          </p>
         </div>
 
         {/* Explicit 1:1 Square Container on White so Top Status Pills are Never Cropped */}

@@ -34,7 +34,7 @@ const VALIDATION_GALLERY: LightboxImage[] = [
     src: '/creep-tester/creep-validation-plot-true-stress-force.webp',
     alt: 'True-stress closed-loop force tracking error across 49,498 seconds',
     caption:
-      'Closed-loop target force tracking held 0.142% average absolute error and 0.595% peak deviation (1.68× tighter than ASTM D2990 ±1%).',
+      'Closed-loop target force tracking held 0.142% average absolute error and 0.595% peak deviation (1.68× tighter than ASTM D2990 ±1%; horizontal axis: logged sample index across the 49,498 s run).',
     attribution: ATTRIBUTION,
   },
 ]
@@ -92,8 +92,12 @@ export function CreepTesterPage() {
         <p className="text-[15px] leading-relaxed text-[#374151]">
           Industrial polymer creep testers are prohibitively expensive for university labs and SMEs,
           while low-cost dead-weight educational rigs induce shock loading and cannot maintain
-          constant true stress as the specimen cross-section necks. This rig resolves both issues
-          within a sub-$300 BOM with integrated IIoT logging.
+          constant true stress as the specimen cross-section necks. Built around{' '}
+          <strong className="font-medium text-[#111827]">ASTM D638</strong> tensile specimen
+          geometry, <strong className="font-medium text-[#111827]">ASTM D2990</strong> polymer
+          creep testing, and <strong className="font-medium text-[#111827]">ASTM E83</strong>{' '}
+          optical extensometer verification, this rig resolves both issues within a sub-$300 BOM
+          with integrated IIoT logging.
         </p>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#E5E7EB] py-5 sm:grid-cols-4">

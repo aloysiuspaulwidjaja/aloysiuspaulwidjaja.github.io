@@ -33,7 +33,7 @@ const BATTERY_GALLERY: LightboxImage[] = [
     src: '/ev-battery-fea/battery-fea-thermal.webp',
     alt: 'Simcenter Nastran 290 second thermal runaway 3D cutaway',
     caption:
-      'Simcenter Nastran 290 s thermal runaway 3D cutaway isolating an internal 700 °C heat source.',
+      'Simcenter Nastran 290 s snapshot during the 300 s (5-min) 700 °C thermal runaway simulation cutaway isolating internal heat flux.',
   },
   {
     src: '/ev-battery-fea/battery-thermal-curve.webp',
@@ -90,8 +90,8 @@ export function EvBatteryFeaPage() {
       meta={[
         { label: 'Role', value: 'Co-Lead Mechanical Engineer' },
         { label: 'Timeline', value: 'Nov 2026 – Dec 2026' },
-        { label: 'Pack Envelope', value: '72 V · 2.0 kWh · 170×230×320 mm' },
-        { label: 'Mass / Unit Cost', value: '2.38 kg / $37.50 est.' },
+        { label: 'Status', value: 'Simulation & Materials Study' },
+        { label: 'Pack / Mass', value: '72 V · 2.0 kWh · 2.38 kg ($37.50 est.)' },
       ]}
       toc={TOC}
       nextProject={{
@@ -130,6 +130,11 @@ export function EvBatteryFeaPage() {
         <h2 className="text-xl font-semibold tracking-tight text-[#111827]">
           Multi-Physics Verification Results
         </h2>
+
+        <p className="text-xs leading-relaxed text-[#4B5563]">
+          The 5g vibration, 28g crash, and 1 m drop load cases were evaluated using quasi-static
+          equivalent-G loads in Simcenter Nastran (<span className="font-mono text-[#111827]">SOL 101</span>).
+        </p>
 
         <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white">
           <table className="w-full min-w-[640px] border-collapse text-left text-xs">
