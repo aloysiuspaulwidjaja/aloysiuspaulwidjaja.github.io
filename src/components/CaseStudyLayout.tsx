@@ -7,9 +7,15 @@ export interface TocSection {
   label: string
 }
 
+export interface Collaborator {
+  name: string
+  role: string
+}
+
 interface CaseStudyMeta {
   label: string
   value: string
+  wide?: boolean
 }
 
 interface CaseStudyLayoutProps {
@@ -19,6 +25,8 @@ interface CaseStudyLayoutProps {
   credentials?: string
   meta: CaseStudyMeta[]
   toc: TocSection[]
+  collaborators?: Collaborator[]
+  acknowledgments?: string
   nextProject?: {
     title: string
     route: string
@@ -33,6 +41,8 @@ export function CaseStudyLayout({
   credentials,
   meta,
   toc,
+  collaborators,
+  acknowledgments,
   nextProject,
   children,
 }: CaseStudyLayoutProps) {
@@ -91,7 +101,10 @@ export function CaseStudyLayout({
         {/* Hairline Metadata Row (No Box-Inside-Box) */}
         <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E5E7EB] pt-5 sm:grid-cols-4">
           {meta.map((item) => (
-            <div key={item.label} className="min-w-0">
+            <div
+              key={item.label}
+              className={`min-w-0 ${item.wide ? 'col-span-2' : ''}`}
+            >
               <dt className="text-[11px] font-medium text-[#6B7280]">{item.label}</dt>
               <dd className="mt-0.5 text-[13px] font-medium text-[#111827]">{item.value}</dd>
             </div>
@@ -132,8 +145,36 @@ export function CaseStudyLayout({
         <div className="min-w-0 space-y-14">{children}</div>
       </div>
 
+      {/* Quiet Team Attribution or Acknowledgments */}
+      {collaborators && collaborators.length > 0 && (
+        <section
+          aria-label="Collaborators"
+          className="mt-14 border-t border-[#E5E7EB] pt-6"
+        >
+          <h2 className="text-xs font-medium text-[#6B7280]">Collaborators</h2>
+          <ul className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1.5 text-xs leading-relaxed text-[#4B5563]">
+            {collaborators.map((person) => (
+              <li key={`${person.name}-${person.role}`}>
+                <span className="font-medium text-[#111827]">{person.name}</span>
+                <span> — {person.role}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {acknowledgments && (
+        <section
+          aria-label="Acknowledgments"
+          className="mt-14 border-t border-[#E5E7EB] pt-6"
+        >
+          <h2 className="text-xs font-medium text-[#6B7280]">Acknowledgments</h2>
+          <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">{acknowledgments}</p>
+        </section>
+      )}
+
       {/* Clean Footer Navigation */}
-      <footer className="mt-20 flex flex-col gap-4 border-t border-[#E5E7EB] pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <footer className={`${collaborators?.length || acknowledgments ? 'mt-8' : 'mt-20'} flex flex-col gap-4 border-t border-[#E5E7EB] pt-8 sm:flex-row sm:items-center sm:justify-between`}>
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5563] transition-colors duration-150 hover:text-[#111827]"

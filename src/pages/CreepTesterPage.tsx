@@ -76,8 +76,18 @@ export function CreepTesterPage() {
       meta={[
         { label: 'Role', value: 'Lead Student Researcher & Mechatronics Engineer' },
         { label: 'Faculty Advisor', value: 'Dr. Kushendarsyah Saptaji' },
-        { label: 'Timeline', value: 'Dec 2025 – Present' },
-        { label: 'Status', value: 'Validated Prototype' },
+        { label: 'Timeline', value: 'Dec 2025 – Nov 2026' },
+        { label: 'Status', value: 'Validated Prototype (Active in Lab)' },
+      ]}
+      collaborators={[
+        {
+          name: 'Catherine Kusuma Surya',
+          role: 'Literature Review & Manuscript Editing',
+        },
+        {
+          name: 'Marina Indira Candera',
+          role: 'Grant Administration & Presentation Design',
+        },
       ]}
       toc={TOC}
       nextProject={{

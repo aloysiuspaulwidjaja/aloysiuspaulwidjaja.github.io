@@ -93,6 +93,12 @@ export function EvBatteryFeaPage() {
         { label: 'Status', value: 'Simulation & Materials Study' },
         { label: 'Pack / Mass', value: '72 V · 2.0 kWh · 2.38 kg ($37.50 est.)' },
       ]}
+      collaborators={[
+        {
+          name: 'Catherine Kusuma Surya',
+          role: 'Co-Lead Mechanical Engineer (Ashby Material Screening & Analytical Modeling)',
+        },
+      ]}
       toc={TOC}
       nextProject={{
         title: 'IMechE Embedded Systems Workshop',

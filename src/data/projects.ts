@@ -141,9 +141,11 @@ export interface ArchiveProject {
   title: string
   category: string
   role: string
+  scope?: string
   timeline: string
   stage: string
   credential?: string
+  collaborators?: { name: string; role: string }[]
   shortSummary: string
   fullSummary: string
   coverImage: string
@@ -158,6 +160,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     title: 'FCC Copper MD',
     category: 'Molecular Dynamics',
     role: 'Student Researcher',
+    scope: 'Solo Project',
     timeline: 'Oct 2026',
     stage: 'Computational Simulation Study',
     shortSummary:
@@ -202,9 +205,13 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     id: 'dynamo',
     title: 'Hand-Cranked Dynamo Flashlight',
     category: 'Electromechanical Prototyping',
-    role: 'Lead Electromechanical Designer',
+    role: 'Electronics & Power Circuit Lead',
     timeline: 'Mar – May 2026',
     stage: 'Functional Hardware Prototype',
+    collaborators: [
+      { name: 'Catherine Kusuma Surya', role: '3D CAD & Enclosure Printing' },
+      { name: 'Peter Sebastian Woe', role: 'CNC Mold, Injection Molding & Silicone Grip' },
+    ],
     shortSummary:
       'Battery-free emergency flashlight with resin step-up gears, rectified DC generator, and CNC-mold crank lever.',
     fullSummary:
@@ -234,6 +241,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     title: 'Project Huggies',
     category: 'Haptic Hardware Pilot',
     role: 'Lead Mechatronics Engineer',
+    scope: 'Solo Project',
     timeline: 'Nov 2025 – Jan 2026',
     stage: 'Small-Batch Hardware Pilot (8 Units)',
     shortSummary:
@@ -274,6 +282,12 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     timeline: 'Oct – Nov 2025',
     stage: 'Functional Hardware Prototype',
     credential: 'Ericsson Hackathon National Finalist',
+    collaborators: [
+      { name: 'Embun Kahuripan', role: 'Embedded Firmware, Electronics & Gateway' },
+      { name: 'Axel Darren Suryanto', role: 'Cloud Dashboard & System Software' },
+      { name: 'Audrey Valerie', role: 'Pitch Strategy & Business Model' },
+      { name: 'Benedict Nareswara', role: 'Visual Assets & Event Collateral' },
+    ],
     shortSummary:
       'Cold-chain temperature monitoring node with MQTT telemetry and a seamless Li-ion UPS failover PCB.',
     fullSummary:
@@ -303,6 +317,7 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     title: 'LINDA',
     category: 'Wearable Embedded Systems',
     role: 'Embedded Systems & IoT Engineer',
+    scope: 'Solo Project',
     timeline: 'Sep – Oct 2025',
     stage: 'Functional Hardware Prototype',
     credential: 'IMechE Speak Out for Engineering: 2nd National, 1st Chapter',

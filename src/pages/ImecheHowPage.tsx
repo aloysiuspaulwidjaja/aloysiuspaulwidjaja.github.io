@@ -52,10 +52,17 @@ export function ImecheHowPage() {
       subtitle="A 2-day hands-on electronics and soldering workshop I founded and taught, guiding 20 engineering students from breadboards to working thermistor audio synthesizers."
       meta={[
         { label: 'Role', value: 'Workshop Founder & Lead Instructor' },
+        { label: 'Scope', value: 'Solo Founder & Lead Instructor' },
         { label: 'Timeline', value: 'Nov 2026' },
-        { label: 'Organization', value: 'IMechE Sampoerna Univ. Student Chapter' },
         { label: 'Outcome', value: '20 Students · 80% Completion' },
+        {
+          label: 'Organization',
+          value:
+            'Institution of Mechanical Engineers (IMechE) — Sampoerna University Student Chapter',
+          wide: true,
+        },
       ]}
+      acknowledgments="Supported by Catherine Kusuma Surya (IMechE Chapter President — Event Proposal & Administration) and student chapter volunteers for workshop logistics and kit preparation."
       toc={TOC}
       nextProject={{
         title: 'Low-Cost IIoT Constant True-Stress Polymer Creep Tester',

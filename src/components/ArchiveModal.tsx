@@ -61,6 +61,7 @@ export function ArchiveModal({ project, onClose }: ArchiveModalProps) {
             </h3>
             <p className="mt-0.5 text-xs text-[#6B7280]">
               {project.role} · {project.stage}
+              {project.scope ? ` · Scope: ${project.scope}` : ''}
               {project.credential ? ` · ${project.credential}` : ''}
             </p>
           </div>
@@ -103,6 +104,20 @@ export function ArchiveModal({ project, onClose }: ArchiveModalProps) {
               </figure>
             ))}
           </div>
+
+          {project.collaborators && project.collaborators.length > 0 && (
+            <div className="mt-6 border-t border-[#E5E7EB] pt-4">
+              <h4 className="text-xs font-medium text-[#6B7280]">Collaborators</h4>
+              <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1.5 text-xs leading-relaxed text-[#4B5563]">
+                {project.collaborators.map((person) => (
+                  <li key={`${person.name}-${person.role}`}>
+                    <span className="font-medium text-[#111827]">{person.name}</span>
+                    <span> — {person.role}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </div>

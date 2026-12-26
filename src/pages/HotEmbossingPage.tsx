@@ -86,6 +86,12 @@ export function HotEmbossingPage() {
         { label: 'Timeline', value: 'Jun 2026 – Present' },
         { label: 'BOM Cost', value: '< Rp 9M (~$550)' },
       ]}
+      collaborators={[
+        {
+          name: 'Catherine Kusuma Surya',
+          role: 'Mechanical Fabrication & Machining',
+        },
+      ]}
       toc={TOC}
       nextProject={{
         title: 'Levity: Semi-Active Robotic Arm Support',

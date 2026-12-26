@@ -74,6 +74,24 @@ export function LevityPage() {
         { label: 'Status', value: 'Design & Analytical Phase' },
         { label: 'BOM Target', value: '< $250 (< 7 kg unit)' },
       ]}
+      collaborators={[
+        {
+          name: 'Dionisia Belinda Wilando',
+          role: 'Visual Design & Storyboarding',
+        },
+        {
+          name: 'Verelli Keiya Amazing Bula',
+          role: 'Business Model & Go-to-Market Strategy',
+        },
+        {
+          name: 'Catherine Kusuma Surya',
+          role: 'Technical Editing & Research Support',
+        },
+        {
+          name: 'Marina Indira Candera',
+          role: 'Operations & Proposal Editing',
+        },
+      ]}
       toc={TOC}
       nextProject={{
         title: 'Hand-Swappable EV Battery Enclosure',
