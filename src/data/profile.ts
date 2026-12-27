@@ -13,8 +13,8 @@ export const PROFILE = {
   headshotPath: '/headshot.webp',
   education: {
     institution:
-      'The American University of Indonesia (formerly Sampoerna University) & University of Arizona',
-    accreditation: 'Dual Degree, NECHE-Accredited',
+      'Sampoerna University',
+    accreditation: 'Dual Degree with University of Arizona, NECHE-Accredited',
     degrees: 'B.S. (UofA) & S.T. in Mechanical Engineering',
     expectedGraduation: 'May 2029',
     gpa: '4.00 / 4.00',
@@ -61,7 +61,7 @@ export interface HonorItem {
 export const HONORS_AND_IP: HonorItem[] = [
   {
     title: 'Regional Semifinalist',
-    organization: 'Global Sustainability Challenge',
+    organization: 'Global Sustainability Challenge (Stanford University Initiative; HKUST Regional)',
     date: 'Dec 2026',
   },
   {
