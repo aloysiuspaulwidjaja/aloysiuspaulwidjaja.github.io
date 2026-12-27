@@ -178,7 +178,7 @@ export function HomePage() {
                     <span className="font-mono tabular-nums text-[#111827]">
                       {PROFILE.education.gpa}
                     </span>{' '}
-                    · Expected {PROFILE.education.expectedGraduation}
+                    · Expected Graduation {PROFILE.education.expectedGraduation}
                   </p>
                 </div>
               </div>
