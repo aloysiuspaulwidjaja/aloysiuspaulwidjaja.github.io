@@ -12,8 +12,6 @@ import { CopyButton } from '../components/CopyButton'
 
 export function HomePage() {
   const [activeArchive, setActiveArchive] = useState<ArchiveProject | null>(null)
-  const featuredProjects = FLAGSHIP_PROJECTS.filter((p) => p.featured)
-  const secondaryProjects = FLAGSHIP_PROJECTS.filter((p) => !p.featured)
 
   return (
     <>
@@ -27,16 +25,9 @@ export function HomePage() {
       >
         <h2 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Projects</h2>
 
-        {/* Top Row: 2 Featured Cards */}
-        <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <BentoProjectCard key={project.slug} project={project} featured />
-          ))}
-        </div>
-
-        {/* Second Row: 3 Balanced Cards */}
-        <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {secondaryProjects.map((project) => (
+        {/* Symmetric 6-Card Grid (3x2 desktop, 2x3 tablet, 1-col mobile) */}
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {FLAGSHIP_PROJECTS.map((project) => (
             <BentoProjectCard key={project.slug} project={project} />
           ))}
         </div>
@@ -180,6 +171,9 @@ export function HomePage() {
                     </span>{' '}
                     · Expected Graduation {PROFILE.education.expectedGraduation}
                   </p>
+                  <p className="mt-1.5 text-xs text-[#4B5563]">
+                    {PROFILE.education.scholarship}
+                  </p>
                 </div>
               </div>
 
@@ -243,7 +237,7 @@ export function HomePage() {
           </div>
 
           <div className="mt-14 border-t border-[#E5E7EB] pt-6 text-xs text-[#6B7280]">
-            © 2026 {PROFILE.name} · {PROFILE.location}
+            © 2027 {PROFILE.name} · {PROFILE.location}
           </div>
         </div>
       </footer>

@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage'
 import { CreepTesterPage } from './pages/CreepTesterPage'
 import { HotEmbossingPage } from './pages/HotEmbossingPage'
 import { LevityPage } from './pages/LevityPage'
+import { FlakeMetrologyPage } from './pages/FlakeMetrologyPage'
 import { EvBatteryFeaPage } from './pages/EvBatteryFeaPage'
 import { ImecheHowPage } from './pages/ImecheHowPage'
 
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/creep-tester" element={<CreepTesterPage />} />
               <Route path="/hot-embossing" element={<HotEmbossingPage />} />
               <Route path="/levity" element={<LevityPage />} />
+              <Route path="/flake-metrology" element={<FlakeMetrologyPage />} />
               <Route path="/ev-battery-fea" element={<EvBatteryFeaPage />} />
               <Route path="/imeche-how" element={<ImecheHowPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

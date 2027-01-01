@@ -18,6 +18,8 @@ export const PROFILE = {
     degrees: 'B.S. (UofA) & S.T. in Mechanical Engineering',
     expectedGraduation: 'May 2029',
     gpa: '4.00 / 4.00',
+    scholarship:
+      'SPARK Presidential Scholarship (100% full-tuition, 4-year dual-degree merit award)',
     coursework: [
       'Statics',
       'Fundamentals of Materials for Engineers',
@@ -117,7 +119,7 @@ export const TECH_STACK: TechCategory[] = [
   },
   {
     label: 'Programming & Analysis',
-    items: 'C / C++, Python (OpenCV, NumPy, Pandas), MATLAB, Git, LaTeX',
+    items: 'C / C++, Python (OpenCV, NumPy, Pandas), PyTorch, ONNX Runtime, MATLAB, Git, LaTeX',
   },
   {
     label: 'Manufacturing',

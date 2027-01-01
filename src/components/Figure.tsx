@@ -8,6 +8,7 @@ interface FigureProps {
   attribution?: string
   fit?: 'contain' | 'cover'
   aspectClass?: string
+  naturalHeight?: boolean
   bgClass?: string
   gallery?: LightboxImage[]
   galleryIndex?: number
@@ -20,6 +21,7 @@ export function Figure({
   attribution,
   fit = 'contain',
   aspectClass,
+  naturalHeight = false,
   bgClass = 'bg-white',
   gallery,
   galleryIndex = 0,
@@ -47,7 +49,7 @@ export function Figure({
           alt={alt}
           loading="lazy"
           className={`w-full transition-opacity duration-150 group-hover:opacity-95 ${
-            aspectClass ? 'h-full' : 'max-h-[540px]'
+            aspectClass ? 'h-full' : naturalHeight ? 'h-auto' : 'max-h-[540px]'
           } ${fit === 'cover' ? 'object-cover' : 'object-contain'}`}
         />
         <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white/95 px-2 py-1 text-[11px] font-medium text-[#111827] opacity-0 shadow-xs transition-opacity duration-150 group-hover:opacity-100">

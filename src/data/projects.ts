@@ -101,6 +101,20 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     hoverVideoFit: 'contain',
   },
   {
+    slug: 'flake-metrology',
+    route: '/flake-metrology',
+    title: 'Flake-Metrology: 2D-Material Optical Metrology',
+    category: 'Machine Learning & Optical Metrology',
+    description:
+      'A machine learning microscope pipeline that detects atomically thin 2D-material flakes, verifies usable device geometry, and maps landmarks for marker-free relocation.',
+    featured: false,
+    thumbnail: '/flake-metrology/flake-layer3a-geometry.webp',
+    thumbnailAlt:
+      'Top-6 real monolayer graphene candidates from Layer 3A metrology with inscribed beams and Corbino disks',
+    thumbnailFit: 'contain',
+    thumbnailBg: 'bg-white',
+  },
+  {
     slug: 'ev-battery-fea',
     route: '/ev-battery-fea',
     title: 'Hand-Swappable EV Battery Enclosure',

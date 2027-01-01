@@ -24,6 +24,7 @@ interface CaseStudyLayoutProps {
   subtitle: string
   credentials?: string
   meta: CaseStudyMeta[]
+  headerAction?: ReactNode
   toc: TocSection[]
   collaborators?: Collaborator[]
   acknowledgments?: string
@@ -40,6 +41,7 @@ export function CaseStudyLayout({
   subtitle,
   credentials,
   meta,
+  headerAction,
   toc,
   collaborators,
   acknowledgments,
@@ -116,6 +118,8 @@ export function CaseStudyLayout({
             <span className="font-semibold text-[#111827]">Recognition:</span> {credentials}
           </p>
         )}
+
+        {headerAction && <div className="mt-5">{headerAction}</div>}
       </header>
 
       {/* Body + Slim Sticky TOC */}

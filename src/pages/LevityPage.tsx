@@ -94,8 +94,8 @@ export function LevityPage() {
       ]}
       toc={TOC}
       nextProject={{
-        title: 'Hand-Swappable EV Battery Enclosure',
-        route: '/ev-battery-fea',
+        title: 'Flake-Metrology: 2D-Material Optical Metrology',
+        route: '/flake-metrology',
       }}
     >
       {/* Overview */}
